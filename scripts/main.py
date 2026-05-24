@@ -2,7 +2,7 @@ import re
 
 import gradio as gr
 from modules import script_callbacks
-from modules import generation_parameters_copypaste as params_copypaste
+from modules import infotext_utils as params_copypaste
 
 import scripts.t2p.settings as settings
 
@@ -73,7 +73,10 @@ def on_ui_tabs():
                 tb_output = gr.Textbox(label='Output', interactive=True)
                 with gr.Row():
                     buttons = params_copypaste.create_buttons(["txt2img", "img2img", "inpaint", "extras"])
-                params_copypaste.bind_buttons(buttons, None, tb_output)
+                for tabname, button in buttons.items():
+                    params_copypaste.register_paste_params_button(
+                        params_copypaste.ParamBinding(button, tabname, source_text_component=tb_output)
+                    )
                 
             with gr.Column(variant='panel'):
                 gr.HTML(value='Generation Settings')
